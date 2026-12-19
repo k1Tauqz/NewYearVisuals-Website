@@ -1,10 +1,486 @@
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <title>Title</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080d20">
+    <title>NewYearVisuals — Official Website</title>
+    <meta name="description" content="Official NewYearVisuals website. A new visual experience for Minecraft.">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg: #080d20;
+            --text: #f4f6ff;
+            --muted: #a7b0ce;
+            --glass: rgba(255, 255, 255, 0.055);
+            --border: rgba(255, 255, 255, 0.12);
+            --blue: #70a7ff;
+            --purple: #a78bfa;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            min-height: 100vh;
+            overflow-x: hidden;
+            background: var(--bg);
+            color: var(--text);
+            font-family: Inter, "Segoe UI", Arial, sans-serif;
+        }
+
+        body::before,
+        body::after {
+            content: "";
+            position: fixed;
+            width: 650px;
+            height: 650px;
+            border-radius: 50%;
+            filter: blur(130px);
+            opacity: 0.23;
+            pointer-events: none;
+            z-index: -1;
+            animation: glow 12s ease-in-out infinite alternate;
+        }
+
+        body::before {
+            background: #245de0;
+            top: -280px;
+            left: -220px;
+        }
+
+        body::after {
+            background: #7136c9;
+            right: -300px;
+            bottom: -300px;
+            animation-delay: -5s;
+        }
+
+        @keyframes glow {
+            from { transform: translate(0, 0) scale(1); }
+            to { transform: translate(70px, 45px) scale(1.2); }
+        }
+
+        .container {
+            width: min(1120px, 90%);
+            margin: auto;
+        }
+
+        header {
+            position: sticky;
+            top: 14px;
+            z-index: 10;
+            padding-top: 14px;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            padding: 13px 18px;
+            border: 1px solid var(--border);
+            border-radius: 22px;
+            background: rgba(14, 21, 43, 0.65);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.18);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 750;
+            letter-spacing: 0.2px;
+        }
+
+        .logo {
+            width: 42px;
+            height: 42px;
+            display: grid;
+            place-items: center;
+            border-radius: 14px;
+            font-size: 23px;
+            font-weight: 900;
+            background: linear-gradient(135deg, #6ea8ff, #9b75ed);
+            box-shadow: 0 0 25px rgba(105, 139, 255, 0.35);
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+        }
+
+        .nav-right a {
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+
+        .nav-right a:hover {
+            color: white;
+        }
+
+        .lang {
+            border: 1px solid var(--border);
+            color: white;
+            background: var(--glass);
+            border-radius: 12px;
+            padding: 9px 13px;
+            cursor: pointer;
+            font-weight: 700;
+        }
+
+        .hero {
+            min-height: 650px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 100px 0 80px;
+        }
+
+        .status {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            padding: 9px 15px;
+            border: 1px solid rgba(112, 167, 255, 0.25);
+            border-radius: 30px;
+            color: #b8d2ff;
+            background: rgba(75, 120, 220, 0.1);
+            font-size: 13px;
+            margin-bottom: 30px;
+        }
+
+        .dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #76aaff;
+            box-shadow: 0 0 12px #76aaff;
+        }
+
+        h1 {
+            font-size: clamp(48px, 9vw, 88px);
+            line-height: 1.05;
+            letter-spacing: -4px;
+            font-weight: 850;
+        }
+
+        .gradient {
+            background: linear-gradient(100deg, #8fc5ff, #a58aff, #d0a6ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero p {
+            max-width: 610px;
+            color: var(--muted);
+            font-size: 18px;
+            line-height: 1.7;
+            margin: 25px 0 35px;
+        }
+
+        .buttons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 14px;
+        }
+
+        .button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 15px 25px;
+            border-radius: 15px;
+            text-decoration: none;
+            font-weight: 750;
+            transition: 0.25s;
+        }
+
+        .button:hover {
+            transform: translateY(-3px);
+        }
+
+        .primary {
+            color: #071022;
+            background: linear-gradient(110deg, #8fc5ff, #b6a0ff);
+            box-shadow: 0 8px 30px rgba(108, 146, 255, 0.22);
+        }
+
+        .secondary {
+            color: white;
+            background: var(--glass);
+            border: 1px solid var(--border);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 34px;
+            margin-bottom: 14px;
+            letter-spacing: -1px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--muted);
+            margin-bottom: 45px;
+            line-height: 1.6;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            padding-bottom: 110px;
+        }
+
+        .card {
+            padding: 28px;
+            min-height: 205px;
+            border: 1px solid var(--border);
+            border-radius: 23px;
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(143, 180, 255, 0.4);
+            background: rgba(255, 255, 255, 0.085);
+        }
+
+        .card-icon {
+            font-size: 28px;
+            margin-bottom: 22px;
+        }
+
+        .card h3 {
+            font-size: 19px;
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .about {
+            padding: 65px 30px;
+            text-align: center;
+            border: 1px solid var(--border);
+            border-radius: 28px;
+            background: linear-gradient(
+                    135deg,
+                    rgba(75, 115, 210, 0.10),
+                    rgba(143, 100, 220, 0.08)
+            );
+            margin-bottom: 100px;
+        }
+
+        .about p {
+            max-width: 650px;
+            margin: 18px auto 0;
+            color: var(--muted);
+            line-height: 1.8;
+        }
+
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 30px 0;
+            color: #7f8aa9;
+            font-size: 13px;
+            text-align: center;
+        }
+
+        @media (max-width: 750px) {
+            .nav-right {
+                gap: 12px;
+            }
+
+            .nav-right a {
+                display: none;
+            }
+
+            .features {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                min-height: 570px;
+            }
+
+            h1 {
+                letter-spacing: -2px;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation: none !important;
+                scroll-behavior: auto !important;
+                transition: none !important;
+            }
+        }
+    </style>
 </head>
+
 <body>
+
+<header class="container">
+    <nav>
+        <div class="brand">
+            <div class="logo">N</div>
+            <span>NewYearVisuals</span>
+        </div>
+
+        <div class="nav-right">
+            <a href="#features" data-ru="Возможности" data-en="Features">Возможности</a>
+            <a href="#about" data-ru="О проекте" data-en="About">О проекте</a>
+            <a href="download.html" data-ru="Скачать" data-en="Download">Скачать</a>
+            <button class="lang" onclick="toggleLanguage()">EN</button>
+        </div>
+    </nav>
+</header>
+
+<main>
+    <section class="hero container">
+        <div class="status">
+            <span class="dot"></span>
+            <span data-ru="Проект находится в разработке"
+                  data-en="Project is in development">
+                Проект находится в разработке
+            </span>
+        </div>
+
+        <h1>
+            NewYear<br>
+            <span class="gradient">Visuals</span>
+        </h1>
+
+        <p data-ru="Новый визуальный опыт для Minecraft. Мы создаём проект, в котором атмосфера, детали и стиль имеют значение."
+           data-en="A new visual experience for Minecraft. We are creating a project where atmosphere, details and style matter.">
+            Новый визуальный опыт для Minecraft. Мы создаём проект,
+            в котором атмосфера, детали и стиль имеют значение.
+        </p>
+
+        <div class="buttons">
+            <a href="download.html" class="button primary"
+               data-ru="Скачать мод →" data-en="Download mod →">
+                Скачать мод →
+            </a>
+
+            <a href="#about" class="button secondary"
+               data-ru="Узнать больше" data-en="Learn more">
+                Узнать больше
+            </a>
+        </div>
+    </section>
+
+    <section class="container" id="features">
+        <h2 class="section-title"
+            data-ru="Что нас ждёт?" data-en="What's coming?">
+            Что нас ждёт?
+        </h2>
+
+        <p class="section-subtitle"
+           data-ru="Основные направления проекта NewYearVisuals"
+           data-en="The main directions of NewYearVisuals">
+            Основные направления проекта NewYearVisuals
+        </p>
+
+        <div class="features">
+            <div class="card">
+                <div class="card-icon">✦</div>
+                <h3 data-ru="Новый стиль" data-en="New style">Новый стиль</h3>
+                <p data-ru="Продуманный визуальный стиль и внимание к мелочам."
+                   data-en="A carefully designed visual style with attention to detail.">
+                    Продуманный визуальный стиль и внимание к мелочам.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">❄</div>
+                <h3 data-ru="Атмосфера" data-en="Atmosphere">Атмосфера</h3>
+                <p data-ru="Создаём особую атмосферу, которая выделяет проект."
+                   data-en="Creating a unique atmosphere that makes the project stand out.">
+                    Создаём особую атмосферу, которая выделяет проект.
+                </p>
+            </div>
+
+
+            <div class="card">
+                <div class="card-icon">⚙</div>
+                <h3 data-ru="Развитие" data-en="Development">Развитие</h3>
+                <p data-ru="Новые идеи, обновления и улучшения по мере разработки."
+                   data-en="New ideas, updates and improvements as development continues.">
+                    Новые идеи, обновления и улучшения по мере разработки.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section class="container" id="about">
+        <div class="about">
+            <h2 class="section-title"
+                data-ru="Это только начало"
+                data-en="This is only the beginning">
+                Это только начало
+            </h2>
+
+            <p data-ru="NewYearVisuals — независимый проект, который создаётся с нуля. Следи за обновлениями: впереди ещё много интересного."
+               data-en="NewYearVisuals is an independent project being built from scratch. Stay tuned for updates — there's more to come.">
+                NewYearVisuals — независимый проект, который создаётся с нуля.
+                Следи за обновлениями: впереди ещё много интересного.
+            </p>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="container">
+        © 2026 NewYearVisuals. All rights reserved.
+    </div>
+</footer>
+
+<script>
+    let currentLanguage = "ru";
+
+    function toggleLanguage() {
+        currentLanguage = currentLanguage === "ru" ? "en" : "ru";
+
+        document.documentElement.lang = currentLanguage;
+
+        document.querySelectorAll("[data-ru]").forEach(element => {
+            element.textContent = element.dataset[currentLanguage];
+        });
+
+        document.querySelector(".lang").textContent =
+            currentLanguage === "ru" ? "EN" : "RU";
+    }
+</script>
 
 </body>
 </html>

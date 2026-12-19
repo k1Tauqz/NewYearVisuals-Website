@@ -1,0 +1,225 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080d20">
+    <title>Download — NewYearVisuals</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background:
+                    radial-gradient(ellipse at 15% 15%, rgba(52, 105, 230, .22), transparent 45%),
+                    radial-gradient(ellipse at 85% 85%, rgba(126, 67, 220, .20), transparent 45%),
+                    #080d20;
+            color: #f4f6ff;
+            font-family: "Segoe UI", Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .container {
+            width: min(950px, 90%);
+            margin: auto;
+        }
+
+        header {
+            padding: 20px 0;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 18px;
+            border: 1px solid rgba(255,255,255,.12);
+            border-radius: 20px;
+            background: rgba(255,255,255,.055);
+            backdrop-filter: blur(20px);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 750;
+        }
+
+        .logo {
+            width: 40px;
+            height: 40px;
+            display: grid;
+            place-items: center;
+            border-radius: 13px;
+            background: linear-gradient(135deg,#70a7ff,#a78bfa);
+            color: #080d20;
+            font-size: 22px;
+            font-weight: 900;
+        }
+
+        nav a {
+            color: #b7c1df;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        main {
+            flex: 1;
+            display: grid;
+            place-items: center;
+            padding: 70px 0;
+        }
+
+        .download-card {
+            width: min(570px, 100%);
+            padding: 45px 35px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,.13);
+            border-radius: 30px;
+            background: rgba(255,255,255,.055);
+            backdrop-filter: blur(25px);
+            box-shadow: 0 25px 90px rgba(0,0,0,.25);
+        }
+
+        .icon {
+            width: 75px;
+            height: 75px;
+            margin: 0 auto 25px;
+            display: grid;
+            place-items: center;
+            border-radius: 24px;
+            background: linear-gradient(135deg,rgba(112,167,255,.25),rgba(167,139,250,.25));
+            border: 1px solid rgba(255,255,255,.15);
+            font-size: 34px;
+        }
+
+        h1 {
+            font-size: clamp(32px, 7vw, 46px);
+            letter-spacing: -1.5px;
+        }
+
+        .gradient {
+            background: linear-gradient(100deg,#8fc5ff,#b69aff);
+            color: transparent;
+            background-clip: text;
+            -webkit-background-clip: text;
+        }
+
+        .description {
+            margin: 18px auto 28px;
+            max-width: 430px;
+            color: #a7b0ce;
+            line-height: 1.7;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 10px 16px;
+            margin-bottom: 22px;
+            border: 1px solid rgba(112,167,255,.25);
+            border-radius: 30px;
+            background: rgba(75,120,220,.1);
+            color: #b8d2ff;
+            font-size: 13px;
+        }
+
+        .download-button {
+            display: block;
+            padding: 16px;
+            border-radius: 15px;
+            background: linear-gradient(110deg,#8fc5ff,#b6a0ff);
+            color: #071022;
+            font-weight: 800;
+            text-decoration: none;
+            transition: .25s;
+        }
+
+        .download-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 35px rgba(108,146,255,.25);
+        }
+
+        .download-button.disabled {
+            opacity: .55;
+            cursor: not-allowed;
+            pointer-events: none;
+        }
+
+        .note {
+            margin-top: 20px;
+            color: #7783a4;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        footer {
+            padding: 25px;
+            text-align: center;
+            color: #7f8aa9;
+            font-size: 13px;
+        }
+
+        @media(max-width:500px) {
+            .download-card {
+                padding: 35px 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="container">
+    <nav>
+        <div class="brand">
+            <div class="logo">N</div>
+            NewYearVisuals
+        </div>
+
+        <a href="index.html">← Back to Home</a>
+    </nav>
+</header>
+
+<main class="container">
+    <section class="download-card">
+
+        <div class="icon">❄</div>
+
+        <div class="status">● In development</div>
+
+        <h1>
+            Download<br>
+            <span class="gradient">NewYearVisuals</span>
+        </h1>
+
+        <p class="description">
+            Get the latest version of NewYearVisuals for Minecraft.
+            The first release is currently in development.
+        </p>
+
+        <a href="#" class="download-button disabled">
+            Coming soon
+        </a>
+
+        <p class="note">
+            The download will become available after the first official release.
+            Stay tuned for updates.
+        </p>
+
+    </section>
+</main>
+
+<footer>
+    © 2026 NewYearVisuals. All rights reserved.
+</footer>
+
+</body>
+</html>
